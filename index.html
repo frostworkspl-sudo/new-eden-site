@@ -83,7 +83,7 @@ footer .soc a{margin:0 8px}
 <div class="wrap">
 <div class="tag">// 90s Retro Post-Apo Colony Sim //</div>
 <h1>New Eden: Survival Wasteland</h1>
-<p class="lead">The world ended. Your settlement did not. Lead a handful of scarred survivors, keep them fed, sane and armed, and turn a rusted wasteland into a new Eden<span class="blink">_</span></p>
+<p class="lead">The world ended. Your settlement did not. Lead a handful of scarred survivors, keep them healthy and armed, and keep an eye on your food supplies. Turn a rusted wasteland into a new Eden<span class="blink">_</span></p>
 <div class="cta">
 <a class="btn" href="https://play.google.com/apps/testing/com.Frostworks_PL.NewEden" target="_blank" rel="noopener">&#9654; Get it on Google Play</a>
 <a class="btn alt" href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">&#9829; Support on Patreon</a>
@@ -112,9 +112,9 @@ footer .soc a{margin:0 8px}
 <div class="wrap">
 <h2>The Wasteland Manifesto</h2>
 <div class="grid">
-<div class="card"><h3>Survivor Psychology</h3><p>Every settler has traits, needs, moods and a wallet. Good or bad, peaceful or restless, frugal or lavish. Ignore them and they quarrel, slack off, or walk out the gate.</p></div>
-<div class="card"><h3>Settlement Management</h3><p>Lay out buildings on a grid, assign workers, keep the generators running, pay wages and feed everyone. Every system feeds the next one.</p></div>
-<div class="card"><h3>Risk vs. Reward</h3><p>Expeditions bring loot, experience and rumors, and sometimes wounded people or no return at all. Beasts, bandits and radiation do not care about your plans.</p></div>
+<div class="card"><h3>Survivor Psychology</h3><p>Every settler has traits, needs, moods and their own wallet. Good or bad, calm or restless, frugal or lavish. Ignore them and they quarrel, slack off, or walk out the gate.</p></div>
+<div class="card"><h3>Settlement Management</h3><p>Lay out buildings on a grid, assign workers, watch the generators, pay wages and feed the crew. Every system feeds the next one.</p></div>
+<div class="card"><h3>Risk vs. Reward</h3><p>Expeditions bring back loot, experience and rumors, though sometimes folks come back wounded or not at all. Beasts, bandits and radiation don't care about your plans.</p></div>
 </div>
 <div class="shots">
 <figure><img src="img/manage_eng.png" alt="Settlement management screen" loading="lazy"><figcaption>Manage your settlement</figcaption></figure>
@@ -138,7 +138,7 @@ footer .soc a{margin:0 8px}
 <li><a href="#c6">Economy &amp; Production</a></li>
 <li><a href="#c7">Electricity</a></li>
 <li><a href="#c8">Wages</a></li>
-<li><a href="#c9">Health &amp; Illness</a></li>
+<li><a href="#c9">Health, Illness &amp; Injuries</a></li>
 <li><a href="#c10">Expeditions &amp; Scavenging</a></li>
 <li><a href="#c11">Encounters</a></li>
 <li><a href="#c12">Trade &amp; Gossip</a></li>
@@ -146,77 +146,77 @@ footer .soc a{margin:0 8px}
 <li><a href="#c14">Fortification &amp; Defense</a></li>
 <li><a href="#c15">Plunder &amp; Conquest</a></li>
 <li><a href="#c16">Beasts &amp; Hives</a></li>
-<li><a href="#c17">Survival Tips</a></li>
+<li><a href="#c17">Survival Tips &amp; Game Over</a></li>
 </ol>
 
 <details id="c1" open><summary>01 // Time &amp; the World</summary><div>
-<p>One tick is one real minute, about <b>3 minutes of game time</b>. The world runs three times faster than real life: one real hour is three game hours.</p>
+<p>One tick is one real minute, or about <b>3 minutes of game time</b>. Game time moves three times faster than real life: one real hour is three hours on the clock.</p>
 <ul>
-<li><b>Hourly:</b> electricity, illness and encounter checks.</li>
-<li><b>Daily:</b> wages, paid in the evening around 17:00.</li>
-<li>Settlers sleep at night, travel is riskier, and wounded people resting at home slowly heal.</li>
-<li>The world goes on while you are away. Check the message log when you return.</li>
-<li>Some modes grant a protection period with no attacks. Trial games end after a set number of days.</li>
+<li><b>Hourly:</b> power, illness and encounter checks.</li>
+<li><b>Daily:</b> wages, usually paid in the evening around 17:00.</li>
+<li>Settlers sleep at night, travel gets riskier, and wounded people resting at home slowly recover.</li>
+<li>The world keeps moving while you're away. Check the message log when you get back.</li>
+<li>Some modes give you a breather at the start with no attacks. Trial versions end after a set number of days.</li>
 </ul>
-<p>The map is split into <b>sectors</b> with <b>settlements</b>, ruins, wilderness and more. You only see what lies within the sight range of your settlements and groups. <b>Perception</b>, <b>Stealth</b> and <b>Spying</b> decide who spots whom.</p>
+<p>The map is split into <b>sectors</b> with <b>settlements</b>, ruins, wilderness and other spots. You only see what is within sight range of your settlements and parties. <b>Perception</b>, <b>Stealth</b> and <b>Spying</b> decide who spots whom.</p>
 </div></details>
 
 <details id="c2"><summary>02 // Your Settlement &amp; Buildings</summary><div>
-<p>A settlement has a grid of cells (some blocked by ruins, junk, rocks or trees), settlers, a storage for goods and cash, economic settings, electricity and buildings. Each building has <b>locators</b>: slots for a worker or a resident.</p>
+<p>A settlement is a grid of tiles (some blocked by ruins, junk, rocks or trees), settlers, a storage for goods and cash, economic settings, power and buildings. Each building has a set number of <b>slots</b> for people.</p>
 <div class="tbl"><table>
 <tr><th>Kind</th><th>Role</th></tr>
 <tr><td>Control</td><td>Town Hall, Storehouse, Sheriff, Expeditions</td></tr>
 <tr><td>Tech</td><td>Workshop, Blacksmith, Gunsmith, Electronics, Laboratory</td></tr>
 <tr><td>Living / Rent</td><td>House, Tent, Dormitory, Mansion / Motel, Hotel</td></tr>
 <tr><td>Food</td><td>Farm, Breeding, Windmill</td></tr>
-<tr><td>Common / Gastronomy / Pastime</td><td>Shop, Marketplace, School, Church / Restaurant / Bar, Game Room, Casino</td></tr>
+<tr><td>Common / Gastronomy / Pastime</td><td>Shop, Marketplace, School, Church / Restaurant, Bar, Game Room, Casino</td></tr>
 <tr><td>Medic</td><td>Drugstore, Policlinic, Hospital</td></tr>
 <tr><td>Energy</td><td>Manual, Diesel, Solar generators</td></tr>
 <tr><td>Defence</td><td>Fence, Wall, Blockpost, Bunker, Watchtower, Traps, Minefield, Alarm</td></tr>
 </table></div>
 <ul>
-<li><b>Workplaces need qualified workers.</b> Without one, the building is idle.</li>
-<li>Some buildings need <b>power</b>, some need <b>supplies</b> (a bar needs drinks, a restaurant needs food).</li>
-<li><b>Foundations</b> cost about 10 times more work to build or remove.</li>
-<li>Damaged buildings work worse or not at all until repaired. Some cannot be repaired.</li>
+<li><b>Work slots need qualified workers.</b> Without them, the building just sits idle.</li>
+<li>Some buildings need <b>power</b>, while others need <b>supplies</b> (for example, a bar needs drinks and a restaurant needs food).</li>
+<li><b>Foundations</b> take about 10 times more work to build or tear down.</li>
+<li>Damaged buildings work worse or not at all until repaired. Some can't be fixed once broken.</li>
 </ul>
 <h3>Building, renovating, demolishing</h3>
-<p>Construction needs <b>materials</b> from storage and <b>labor</b> from workers with the right skill (Architecture, Mechanics, Electronics, Chemistry, Farmer, and Strength helps). Work scales with complexity, size and material weight. You can renovate or upgrade damaged buildings. Demolition is a bit faster than building and may return part of the materials. Stopping work keeps the progress.</p>
+<p>Building takes <b>materials</b> from storage and <b>work</b> from people with the right skill (Construction, Mechanics, Electronics, Chemistry, Farmer; Strength helps too). Work scales with complexity, size and material weight. You can patch up or upgrade damaged buildings. Demolition is a bit faster than building and may recover part of the materials. Pausing work keeps your progress.</p>
 </div></details>
 
 <details id="c3"><summary>03 // Settlers, Skills &amp; Experience</summary><div>
-<p>Every settler has physical traits (Strength, Perception, Agility, Courage, Cuteness), four mental scales (Good↔Bad, Peaceful↔Restless, Frugal↔Lavish, Generous↔Greedy), skills, a profession, an experience level, health and their own cash.</p>
+<p>Every settler has physical traits (Strength, Perception, Agility, Courage, Cuteness), four personality scales (Good↔Bad, Peaceful↔Restless, Frugal↔Lavish, Generous↔Greedy), skills, a profession, an experience level, health and their own cash.</p>
 <ul>
-<li>New people may ask to join. Check skills, attitude and free housing first.</li>
-<li>Unhappy settlers may want to leave. Exiling people hurts the mood of others.</li>
-<li>When a settler dies, their belongings may go to the settlement, and loved ones grieve.</li>
+<li>Newcomers may show up and ask to join. Check their skills, attitude and open sleeping spots first.</li>
+<li>Unhappy settlers may want to leave. Exiling someone sours the mood of the rest.</li>
+<li>When a settler dies, their gear may end up in the settlement, and loved ones grieve.</li>
 </ul>
 <h3>Skills</h3>
-<p>Combat, Gun, Heavy Weapons, Explosive, Hurling Weapon, Tactics, Climbing, Driver, Pathfinder, Survival, Trade, Speaker, Farmer, Mechanics, Electronics, Chemistry, Gambling, Medicine, Architecture, Thievery, Stealth, Spying, Knowledge. Skills improve with use across ten levels.</p>
+<p>Combat, Gun, Heavy Weapons, Explosive, Hurling Weapon, Tactics, Climbing, Driver, Pathfinder, Survival, Trade, Persuasion, Farmer, Mechanics, Electronics, Chemistry, Gambling, Medicine, Construction, Thievery, Stealth, Spying, Knowledge. Skills grow with use across ten levels.</p>
 <h3>Professions &amp; Experience</h3>
 <p>Professions (Chemist, Trader, Medic, Mercenary, Hunter, Thief, Soldier, Spy and more) hint at starting skills.<br>
 Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Expert → Master → Leader → Pioneer.</p>
 </div></details>
 
 <details id="c4"><summary>04 // Morale &amp; Psychology</summary><div>
-<p>Each settler has a happiness score. <b>Happy settlers</b> work well and stay. <b>Unhappy settlers</b> work poorly, leave or cause trouble.</p>
+<p>Every settler has a happiness score. <b>Happy settlers</b> work well and stick around. <b>Unhappy settlers</b> slack off, leave or cause trouble.</p>
 <div class="tbl"><table>
 <tr><th>Cause</th><th>Effect</th></tr>
-<tr><td>Needs</td><td>Meeting a need cheers them up. Ignoring it makes them angry.</td></tr>
-<tr><td>Housing</td><td>No home is bad. Better housing is better.</td></tr>
-<tr><td>Job</td><td>A job they like helps. Changing jobs affects mood.</td></tr>
-<tr><td>Wages</td><td>Late or low pay causes anger.</td></tr>
-<tr><td>Public buildings</td><td>Church, school and similar help.</td></tr>
-<tr><td>Gifts</td><td>Giving an item cheers someone up.</td></tr>
-<tr><td>Conquest / plunder</td><td>Winning boosts morale. Having home plundered hurts it.</td></tr>
-<tr><td>Loot distribution</td><td>Unfair sharing breeds resentment.</td></tr>
+<tr><td>Needs</td><td>Met needs lift their spirits. Ignored needs breed anger.</td></tr>
+<tr><td>Housing</td><td>Having no place of your own hurts mood. Better housing means better spirits.</td></tr>
+<tr><td>Job</td><td>A job they like helps. Changing roles affects mood.</td></tr>
+<tr><td>Wages</td><td>Late or low pay stirs up anger.</td></tr>
+<tr><td>Public buildings</td><td>Church, school and similar places can lift morale.</td></tr>
+<tr><td>Gifts</td><td>Handing someone an item cheers them up.</td></tr>
+<tr><td>Conquest / plunder</td><td>Winning boosts morale. Having your own home plundered drags it down.</td></tr>
+<tr><td>Loot distribution</td><td>Unfair shares breed resentment.</td></tr>
 <tr><td>Injury, exile, boredom</td><td>Injured, restless or upset-by-exile settlers lose mood.</td></tr>
 </table></div>
-<div class="note">Personality matters: restless people get bored of the same place, and lavish people expect better services.</div>
+<div class="note">Personality matters: restless folks get bored staying in one spot, and lavish folks expect better services.</div>
 </div></details>
 
 <details id="c5"><summary>05 // Needs &amp; Services</summary><div>
-<p>Settlers spend their own money on needs. A working building for a need earns you money. A missing or closed one makes people unhappy.</p>
+<p>Settlers spend their own money on what they need. An open building that covers a need brings you income. If something is missing or shut, people grow unhappy.</p>
 <div class="tbl"><table>
 <tr><th>Need</th><th>Building</th></tr>
 <tr><td>Items, weapons, armor</td><td>Shop, Marketplace, Gunsmith, Blacksmith</td></tr>
@@ -227,17 +227,16 @@ Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Ex
 <tr><td>Medical care</td><td>Drugstore, Policlinic, Hospital</td></tr>
 <tr><td>Rest</td><td>Barracks, Dormitory, Motel, Hotel</td></tr>
 </table></div>
-<p>Services need workers, power (some) and supplies. The economy is processed once per turn: each settler checks needs, finds a matching building and pays.</p>
+<p>Services need workers, sometimes power and supplies. Once a day, each settler checks what they're missing, finds a matching place and pays.</p>
 </div></details>
 
 <details id="c6"><summary>06 // Economy &amp; Production</summary><div>
 <p>Item types: Food, Mechanical, Electronic, Chemical, Armor, Ammunition, Weapons, Fuel, Transport. From mech parts and tools to Uzis, AK-47s, grenade launchers, bulletproof vests, mules and horses.</p>
 <ul>
-<li><b>Production:</b> needs the right building, materials in storage and a worker with the right skill. Stop any time.</li>
-<li><b>Storage:</b> everything sits in one storage. Cash is kept in denominations and pays wages and trade.</li>
-<li><b>Food</b> is eaten regularly. Running out hurts mood and health.</li>
-<li><b>Condition:</b> weapons and tools wear out. Use repair services.</li>
-<li>The world has its own economy, reported globally.</li>
+<li><b>Production:</b> takes the right building, raw materials in storage and someone with the right skill. You can stop it anytime.</li>
+<li><b>Storage:</b> everything goes into one storage. Food rations act as currency for wages and trade.</li>
+<li><b>Food</b> goes down steadily. Running low hurts mood and health.</li>
+<li><b>Condition:</b> weapons and tools wear out over time. Make use of repairs.</li>
 </ul>
 </div></details>
 
@@ -245,37 +244,36 @@ Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Ex
 <ul>
 <li><b>Manual generator:</b> one worker gives 1 unit, two or more give 2.</li>
 <li><b>Diesel generator:</b> burns fuel from storage every hour. No fuel, no power.</li>
-<li><b>Solar, wind, power stations:</b> no fuel needed.</li>
-<li>Power is checked <b>every hour</b>. If production is below demand, some buildings shut down.</li>
+<li><b>Solar, wind and power stations:</b> don't need fuel.</li>
+<li>Power is checked <b>every hour</b>. When demand outstrips supply, some buildings simply shut off.</li>
 </ul>
-<div class="note">Plan capacity before building lots of powered buildings, and keep fuel stocked.</div>
+<div class="note">Plan capacity before spinning up more power-hungry buildings, and keep fuel in stock.</div>
 </div></details>
 
 <details id="c8"><summary>08 // Wages</summary><div>
 <ul>
-<li>Paid once a day in the evening (17:00) from settlement cash.</li>
-<li>Three rates: <b>builders and workers</b>, <b>guards</b>, <b>scientists</b>.</li>
-<li>Unpaid workers get angry. Higher wages cheer them but drain money.</li>
-<li>Wages are not paid while the settlement is under attack.</li>
+<li>Paid once a day in the evening (around 17:00) from settlement funds.</li>
+<li>Three pay tiers: <b>builders and workers</b>, <b>guards</b>, <b>scientists</b>.</li>
+<li>Missed pay quickly sparks anger. Higher pay keeps people happy, but drains your stash.</li>
 </ul>
 </div></details>
 
 <details id="c9"><summary>09 // Health, Illness &amp; Injuries</summary><div>
 <ul>
-<li>Injuries reduce performance. Rest, medicine and medical buildings heal them.</li>
-<li>Conditions: Radiated, Poisoned, Sick, Plague. Illness strikes on average about once per six hours and spreads.</li>
-<li>Medical staff (Medicine skill) with tools and a drugstore, policlinic or hospital help.</li>
-<li>Wounded fighters must recover before going out again.</li>
+<li>Injuries cut effectiveness. Rest, meds and medical buildings help people bounce back.</li>
+<li>Conditions: Radiated, Poisoned, Sick, Plague. Illness can hit roughly once every six hours on average and spread.</li>
+<li>A medic (Medicine skill) with tools plus a drugstore, policlinic or hospital helps.</li>
+<li>Wounded fighters should recover before heading back out.</li>
 </ul>
 </div></details>
 
 <details id="c10"><summary>10 // Expeditions &amp; Scavenging</summary><div>
-<p>A <b>group</b> is a team of settlers travelling together, carrying their own items and cash. Send them out through the <b>Expeditions</b> building.</p>
+<p>A <b>party</b> is a group of settlers travelling together with their own gear and cash. You send them out from the <b>Expeditions</b> building.</p>
 <ul>
-<li>Set a destination, or set off right away.</li>
-<li><b>Rate of march:</b> Standstill, Slow, Normal, Fast. Faster is quicker but riskier.</li>
-<li>Pathfinder and Driver skills, vehicles and animals help travel.</li>
-<li>When they return, you resolve loot, injuries, experience and moods.</li>
+<li>Pick a destination or head out right away.</li>
+<li><b>Pace:</b> Standstill, Slow, Normal, Fast. Faster gets you there sooner, but raises the risk.</li>
+<li>Pathfinder, Driver, vehicles and pack animals make travel easier.</li>
+<li>When they return, you settle up loot, injuries, experience and moods.</li>
 </ul>
 <div class="tbl"><table>
 <tr><th>Attitude</th><th>Behavior</th></tr>
@@ -286,73 +284,73 @@ Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Ex
 <tr><td>Defender</td><td>Attacks only enemies</td></tr>
 <tr><td>Invader</td><td>Attacks anyone not an ally</td></tr>
 <tr><td>Bandit</td><td>Attacks everyone</td></tr>
-<tr><td>Negotiators</td><td>Try to talk first</td></tr>
+<tr><td>Negotiator</td><td>Tries to talk first</td></tr>
 </table></div>
 <img src="img/explore_eng.png" alt="Exploration screen" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
 </div></details>
 
 <details id="c11"><summary>11 // Encounters</summary><div>
-<p>Travelling or near home you may meet friendly or hostile travelers, wild beasts, hazards such as radiation, useful finds, or illness. Results depend partly on <b>skill tests</b> (Survival, Perception, Agility, Knowledge). Groups that meet on the map can collide: an encounter, a trade chance, a fight, or a chance to slip past.</p>
+<p>On the road or near home you may run into friendly or hostile travellers, wild beasts, contamination, useful finds or illness. Outcomes depend partly on <b>skill checks</b> (Survival, Perception, Agility, Knowledge). When two parties cross paths on the map, it can lead to a meeting, trade, a fight or a chance to slip past.</p>
 </div></details>
 
 <details id="c12"><summary>12 // Trade &amp; Gossip</summary><div>
 <ul>
-<li><b>Own shop:</b> sell to your settlers.</li>
-<li><b>Group barter:</b> swap items between group and settlement.</li>
-<li><b>Foreign shops:</b> trade with other settlements.</li>
-<li><b>Trade</b> and <b>Speaker</b> skills improve prices. Value depends on weight, rarity and condition.</li>
-<li><b>Gossip:</b> pay in a bar to learn about nearby locations, groups and people. A better bar means better information.</li>
+<li><b>Own shop:</b> sell to your own settlers.</li>
+<li><b>Party barter:</b> swap gear between a party and the settlement.</li>
+<li><b>Other shops:</b> trade with outside settlements.</li>
+<li><b>Trade</b> and <b>Persuasion</b> improve prices. Weight, rarity and item condition matter too.</li>
+<li><b>Gossip:</b> buy a round or pay at a bar to hear about nearby spots, parties and people. A better bar means better intel.</li>
 </ul>
 <img src="img/inventory_eng.png" alt="Inventory screen" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
 </div></details>
 
 <details id="c13"><summary>13 // Combat</summary><div>
-<p>Fight <b>player-controlled</b> (you see the field and give orders) or <b>automatic</b> (the game resolves it). Fighters form <b>squads</b> as attackers or defenders. You can take command, join a squad, set targets or retreat.</p>
+<p>Fights can be <b>player-controlled</b> (you see the battlefield and give orders) or <b>automatic</b> (the game resolves them on its own). Fighters form <b>squads</b> as attackers or defenders. You can take command, join a squad, call targets or pull back.</p>
 <ul>
-<li><b>Actions:</b> Move, Enter Combat, Shoot (single, short burst, burst, continuous: more shots mean less accuracy and more ammo), Reload, Switch weapon, Hide.</li>
-<li><b>Weapons:</b> melee, ranged, heavy. Range and ammo count.</li>
-<li><b>Armor</b> reduces damage. <b>Walls and obstacles</b> block movement and sight.</li>
+<li><b>Actions:</b> Move, Enter Combat, Shoot (single, short burst, burst, continuous – more shots mean lower accuracy and faster ammo burn), Reload, Switch weapon, Hide.</li>
+<li><b>Weapons:</b> melee, ranged, heavy. Range and ammo both count.</li>
+<li><b>Armor</b> cuts down damage. <b>Walls and obstacles</b> block movement and line of sight.</li>
 <li><b>Skills:</b> Combat, Gun, Heavy Weapons, Hurling, Tactics, Explosive. <b>Traits:</b> Agility, Perception, Courage, Strength.</li>
-<li>Badly wounded fighters can be incapacitated or killed. Low morale and courage make fighters flee.</li>
-<li><b>After the battle:</b> the winner loots, survivors gain experience, the fallen sour the mood, and a battle report shows what happened.</li>
+<li>Badly wounded fighters can be knocked out or killed. Low morale and low courage can send them running.</li>
+<li><b>After the battle:</b> the winner grabs loot, survivors pick up experience, losses sour the mood, and a battle report sums up the fight.</li>
 </ul>
 </div></details>
 
 <details id="c14"><summary>14 // Fortification &amp; Defense</summary><div>
-<p>During a battle at your settlement, routines like wages, electricity and illness are <b>paused</b>.</p>
+<p>While a battle is underway at your settlement, daily routines like wages, power and illness are <b>on hold</b>.</p>
 <ul>
-<li>Barriers (fence, wall, blockpost) block movement, and some also block sight. Design defenses deliberately.</li>
-<li>Use guard posts, watchtowers, traps and minefields.</li>
-<li>Keep armed, trained settlers at home and pay guards on time.</li>
-<li>Beasts attack settlements too. Plan for guards if your area is infested.</li>
+<li>Barriers (fence, wall, blockpost) block movement, and some block sight too. Lay them out thoughtfully.</li>
+<li>Set up guard posts, watchtowers, traps and minefields.</li>
+<li>Keep armed, capable people at home and pay guards on time.</li>
+<li>Beasts attack settlements as well, so keep steady guards if the area is dangerous.</li>
 </ul>
 </div></details>
 
 <details id="c15"><summary>15 // Plunder &amp; Conquest</summary><div>
 <ul>
-<li><b>Plunder:</b> send a group to raid buildings for goods. Thievery, Stealth and Perception help.</li>
-<li><b>Conquer:</b> defeat the defenders and the location is yours, which cheers settlers.</li>
-<li>If your own home is plundered, settlers get angry.</li>
-<li>Locations can be damaged, destroyed or left as ruins.</li>
+<li><b>Plunder:</b> send a party to raid buildings for goods. Thievery, Stealth and Perception help.</li>
+<li><b>Conquer:</b> beat the defenders, claim the place and your settlers will cheer.</li>
+<li>If someone raids your own home, the settlement gets furious.</li>
+<li>Locations can take damage, get destroyed or turn into ruins.</li>
 </ul>
 </div></details>
 
 <details id="c16"><summary>16 // Beasts &amp; Hives</summary><div>
-<p>Rats, crocodiles, mutants, wild dogs, giant ants, cannibals, big cats, birds, monsters and combat robots. They live in <b>hives</b>, send out groups, and hives grow and spread over time. <b>Destroying a hive</b> stops the nearby threat and may reward you.</p>
+<p>Rats, crocodiles, mutants, wild dogs, giant ants, cannibals, big cats, birds, monsters and combat robots. They nest in <b>hives</b>, send out parties, and hives grow and spread over time. <b>Wiping out a hive</b> clears the local threat and can earn a solid reward.</p>
 </div></details>
 
 <details id="c17"><summary>17 // Survival Tips &amp; Game Over</summary><div>
-<p><b>You lose</b> when you have no settlements or no people able to continue, or when the trial period ends (trial games only).</p>
+<p><b>Game over</b> happens when you lose your settlements and have no one left able to carry on, or when time runs out in a trial build.</p>
 <ol>
-<li>Food, housing and power first.</li>
-<li>Watch happiness and fix causes early.</li>
-<li>Diversify skills: a builder, a medic, a trader and some fighters.</li>
-<li>Defend smart: barriers, towers, armed settlers at home.</li>
-<li>Pay wages on time and keep a cash reserve.</li>
-<li>Do not over-expand. Every building costs workers, power and upkeep.</li>
-<li>Mind the night.</li>
-<li>Scout before plundering.</li>
-<li>Repair your gear.</li>
+<li>Food, shelter and power first.</li>
+<li>Watch moods and fix problems before they spiral.</li>
+<li>Mix up skills: a builder, a medic, a trader and a few fighters.</li>
+<li>Defend smart: barriers, towers and armed folks at home.</li>
+<li>Pay wages on time and keep some cash in reserve.</li>
+<li>Don't over-expand. Every building costs people, power and upkeep.</li>
+<li>Watch out at night.</li>
+<li>Send a scout before plundering.</li>
+<li>Keep your gear repaired.</li>
 </ol>
 </div></details>
 </div>
@@ -362,20 +360,20 @@ Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Ex
 <section id="roadmap">
 <div class="wrap">
 <h2>Development Roadmap // What Are We Funding?</h2>
-<p>Every contribution on Patreon directly buys development time, high-quality graphics and sound assets, turning our core build into a massive post-apocalyptic universe.</p>
+<p>Every Patreon pledge simply buys more time to build the game along with better art and sound, turning the base build into a full-scale wasteland.</p>
 <ul class="road">
-<li data-n="1"><b>Underground Dungeons, Caves &amp; Mines</b><br>New subterranean locations to explore, rare resources and unique subterranean hazards.</li>
-<li data-n="2"><b>Deep Mission System</b><br>Story-driven quests and dynamic narrative events.</li>
-<li data-n="3"><b>Settlement Conquest</b><br>Mechanics for raiding, territory expansion and wasteland diplomacy.</li>
-<li data-n="4"><b>New Victory Condition: World Domination</b><br>Conquer the entire wasteland instead of just surviving.</li>
-<li data-n="5"><b>Faction System</b><br>Join global conflicts, fight for influence and climb faction hierarchies.</li>
-<li data-n="6"><b>Real-time Multiplayer</b><br>Compete or cooperate with other Leaders in real time.</li>
+<li data-n="1"><b>Underground Dungeons, Caves &amp; Mines</b><br>New places underground to explore, scarcer resources and subterranean hazards.</li>
+<li data-n="2"><b>Deep Mission System</b><br>More story quests and dynamic events out on the road.</li>
+<li data-n="3"><b>Settlement Conquest</b><br>Raids, expanding borders and wasteland politics.</li>
+<li data-n="4"><b>New Victory Condition: World Domination</b><br>Instead of just surviving, take over the entire wasteland.</li>
+<li data-n="5"><b>Faction System</b><br>Step into bigger conflicts, fight for influence and build your standing in a faction.</li>
+<li data-n="6"><b>Real-time Multiplayer</b><br>Clash or team up with other commanders live.</li>
 </ul>
 <h3>Stretch Goals</h3>
 <ul>
-<li>Supply Escort Missions &amp; Trade Caravans</li>
-<li>Armed Combat Vehicles</li>
-<li>Additional Language Localizations</li>
+<li>Supply escorts and trade caravans</li>
+<li>Armed combat vehicles</li>
+<li>More language versions</li>
 </ul>
 <div class="cta"><a class="btn alt" href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">&#9829; Join the Patreon</a></div>
 </div>
@@ -391,7 +389,7 @@ Levels: Greenhorn → Learner → Helper → Doer → Skilled → Veteran → Ex
 <a href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">Patreon</a>
 <a href="https://discord.gg/KgprKDjhY" target="_blank" rel="noopener">Discord</a>
 </p>
-<p>Designed, programmed and drawn by a single developer. Made with coffee and radiation.</p>
+<p>Built solo – design, code and art. Powered by coffee and radiation.</p>
 <p>&copy; <span id="y">2025</span> New Eden: Survival Wasteland. All rights reserved. Google Play is a trademark of Google LLC.</p>
 </div>
 </footer>
