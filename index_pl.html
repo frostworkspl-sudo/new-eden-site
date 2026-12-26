@@ -1,398 +1,776 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Eden: Survival Wasteland – Oficjalny podręcznik polowy</title>
-<meta name="description" content="New Eden: Survival Wasteland – retro symulator kolonii post-apo w stylu lat 90. na telefony. Oficjalny podręcznik polowy.">
-<style>
-:root{--bg:#0d0f0e;--bg2:#161a19;--steel:#2b3330;--steel2:#3c4742;--amber:#ffb000;--green:#4cff7a;--text:#c9d1c3;--dim:#8a948a;--paper:#d8c9a0;--ink:#2a2418}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Courier New",Consolas,monospace;line-height:1.65;font-size:16px;
-background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
-a{color:var(--amber)}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-h1,h2,h3{text-transform:uppercase;letter-spacing:.08em;margin:0 0 .6em}
-h2{color:var(--amber);font-size:1.7rem;border-bottom:2px dashed var(--steel2);padding-bottom:.3em}
-h2::before{content:"> ";color:var(--green)}
-h3{color:var(--green);font-size:1.1rem}
-section{padding:56px 0}
-.btn{display:inline-block;padding:14px 22px;border:2px solid var(--amber);color:var(--amber);text-decoration:none;text-transform:uppercase;font-weight:bold;letter-spacing:.1em;background:rgba(255,176,0,.06);transition:.15s}
-.btn:hover,.btn:focus{background:var(--amber);color:#000;outline:none}
-.btn.alt{border-color:var(--green);color:var(--green);background:rgba(76,255,122,.06)}
-.btn.alt:hover,.btn.alt:focus{background:var(--green);color:#000}
-/* hero */
-header{text-align:center;padding:40px 0 30px;background:radial-gradient(ellipse at top,#1d2422,var(--bg) 70%);border-bottom:3px double var(--steel2)}
-.top-panel{position:relative;width:100%;max-width:1400px;margin:-40px auto 22px;border-bottom:3px solid var(--steel2)}
-.top-panel img{width:100%;max-height:85vh;object-fit:cover;object-position:center}
-.top-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,var(--bg)),linear-gradient(to right,var(--bg),transparent 15%,transparent 85%,var(--bg));pointer-events:none}
-.logo-ph{border:2px dashed var(--steel2);padding:28px;color:var(--dim)}
-.tag{color:var(--green);letter-spacing:.2em;text-transform:uppercase;font-size:.9rem}
-header h1{font-size:clamp(1.8rem,5vw,3.2rem);color:var(--amber);text-shadow:0 0 12px rgba(255,176,0,.45);margin:.2em 0}
-.lead{max-width:700px;margin:0 auto 24px;color:var(--text)}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.video{position:relative;max-width:860px;margin:28px auto 0;aspect-ratio:16/9;border:3px solid var(--steel2);box-shadow:0 0 30px rgba(76,255,122,.15)}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(13,15,14,.95);border-bottom:1px solid var(--steel2);backdrop-filter:blur(4px)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:10px 18px}
-nav a{color:var(--text);text-decoration:none;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em;padding:4px 8px;border:1px solid transparent}
-nav a:hover{border-color:var(--amber);color:var(--amber)}
-/* cards */
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--bg2);border:1px solid var(--steel2);border-left:4px solid var(--amber);padding:20px}
-.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:30px}
-.shots figure{margin:0;border:2px solid var(--steel2);background:#000}
-.shots figcaption{padding:6px 10px;font-size:.8rem;color:var(--dim);text-transform:uppercase}
-/* manual */
-.manual{background:var(--paper);color:var(--ink);padding:26px;border:1px solid #8c7a4a;box-shadow:inset 0 0 60px rgba(90,60,10,.35),0 0 0 4px var(--steel)}
-.manual h2{color:#5a2d00;border-color:#8c7a4a}
-.manual h2::before{color:#a03000}
-.manual h3{color:#7a2a00}
-.manual a{color:#7a2a00}
-.toc{columns:2 240px;padding-left:1.2em;margin:0 0 24px}
-details{border:1px solid #8c7a4a;margin:10px 0;background:rgba(255,255,255,.18)}
-summary{cursor:pointer;padding:12px 14px;font-weight:bold;text-transform:uppercase;letter-spacing:.06em;background:rgba(90,60,10,.15)}
-summary:hover{background:rgba(90,60,10,.3)}
-details>div{padding:4px 18px 16px}
-.manual table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9rem}
-.manual th,.manual td{border:1px solid #8c7a4a;padding:6px 8px;text-align:left;vertical-align:top}
-.manual th{background:rgba(90,60,10,.25)}
-.tbl{overflow-x:auto}
-.note{border-left:4px solid #a03000;padding:6px 12px;background:rgba(160,48,0,.1);margin:12px 0}
-/* roadmap */
-.road{list-style:none;padding:0;margin:0}
-.road li{border:1px solid var(--steel2);background:var(--bg2);padding:16px 18px;margin-bottom:14px;position:relative;padding-left:64px}
-.road li::before{content:attr(data-n);position:absolute;left:16px;top:14px;color:var(--bg);background:var(--green);width:32px;height:32px;text-align:center;line-height:32px;font-weight:bold}
-.road b{color:var(--amber);text-transform:uppercase}
-footer{border-top:3px double var(--steel2);padding:36px 0;text-align:center;color:var(--dim);font-size:.85rem;background:#090b0a}
-footer .soc a{margin:0 8px}
-.blink{animation:b 1.1s steps(2) infinite}
-@keyframes b{50%{opacity:0}}
-@media(max-width:600px){body{font-size:15px}section{padding:38px 0}.manual{padding:14px}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Eden: Survival Wasteland – Oficjalny podręcznik polowy</title>
+    <meta name="description" content="New Eden: Survival Wasteland – retro symulator kolonii post-apo w stylu lat 90. na telefony. Oficjalny podręcznik polowy.">
+    <style>
+        :root {
+            --bg: #0d0f0e;
+            --bg2: #161a19;
+            --steel: #2b3330;
+            --steel2: #3c4742;
+            --amber: #ffb000;
+            --green: #4cff7a;
+            --text: #c9d1c3;
+            --dim: #8a948a;
+            --paper: #d8c9a0;
+            --ink: #2a2418
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Courier New",Consolas,monospace;
+            line-height: 1.65;
+            font-size: 16px;
+            background-image: repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)
+        }
+
+        a {
+            color: var(--amber)
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin: 0 0 .6em
+        }
+
+        h2 {
+            color: var(--amber);
+            font-size: 1.7rem;
+            border-bottom: 2px dashed var(--steel2);
+            padding-bottom: .3em
+        }
+
+            h2::before {
+                content: "> ";
+                color: var(--green)
+            }
+
+        h3 {
+            color: var(--green);
+            font-size: 1.1rem
+        }
+
+        section {
+            padding: 56px 0
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 22px;
+            border: 2px solid var(--amber);
+            color: var(--amber);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: .1em;
+            background: rgba(255,176,0,.06);
+            transition: .15s
+        }
+
+            .btn:hover, .btn:focus {
+                background: var(--amber);
+                color: #000;
+                outline: none
+            }
+
+            .btn.alt {
+                border-color: var(--green);
+                color: var(--green);
+                background: rgba(76,255,122,.06)
+            }
+
+                .btn.alt:hover, .btn.alt:focus {
+                    background: var(--green);
+                    color: #000
+                }
+        /* hero */
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            background: radial-gradient(ellipse at top,#1d2422,var(--bg) 70%);
+            border-bottom: 3px double var(--steel2)
+        }
+
+        .top-panel {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: -40px auto 22px;
+            border-bottom: 3px solid var(--steel2)
+        }
+
+            .top-panel img {
+                width: 100%;
+                max-height: 85vh;
+                object-fit: cover;
+                object-position: center
+            }
+
+            .top-panel::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to bottom,transparent 60%,var(--bg)),linear-gradient(to right,var(--bg),transparent 15%,transparent 85%,var(--bg));
+                pointer-events: none
+            }
+
+        .logo-ph {
+            border: 2px dashed var(--steel2);
+            padding: 28px;
+            color: var(--dim)
+        }
+
+        .tag {
+            color: var(--green);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-size: .9rem
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem,5vw,3.2rem);
+            color: var(--amber);
+            text-shadow: 0 0 12px rgba(255,176,0,.45);
+            margin: .2em 0
+        }
+
+        .lead {
+            max-width: 700px;
+            margin: 0 auto 24px;
+            color: var(--text)
+        }
+
+        .cta {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 22px
+        }
+
+        .video {
+            position: relative;
+            max-width: 860px;
+            margin: 28px auto 0;
+            aspect-ratio: 16/9;
+            border: 3px solid var(--steel2);
+            box-shadow: 0 0 30px rgba(76,255,122,.15)
+        }
+
+            .video iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0
+            }
+        /* nav */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(13,15,14,.95);
+            border-bottom: 1px solid var(--steel2);
+            backdrop-filter: blur(4px)
+        }
+
+            nav .wrap {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 18px;
+                justify-content: center;
+                padding: 10px 18px
+            }
+
+            nav a {
+                color: var(--text);
+                text-decoration: none;
+                text-transform: uppercase;
+                font-size: .85rem;
+                letter-spacing: .1em;
+                padding: 4px 8px;
+                border: 1px solid transparent
+            }
+
+                nav a:hover {
+                    border-color: var(--amber);
+                    color: var(--amber)
+                }
+        /* cards */
+        .grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr))
+        }
+
+        .card {
+            background: var(--bg2);
+            border: 1px solid var(--steel2);
+            border-left: 4px solid var(--amber);
+            padding: 20px
+        }
+
+        .shots {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            margin-top: 30px
+        }
+
+            .shots figure {
+                margin: 0;
+                border: 2px solid var(--steel2);
+                background: #000
+            }
+
+            .shots figcaption {
+                padding: 6px 10px;
+                font-size: .8rem;
+                color: var(--dim);
+                text-transform: uppercase
+            }
+        /* manual */
+        .manual {
+            background: var(--paper);
+            color: var(--ink);
+            padding: 26px;
+            border: 1px solid #8c7a4a;
+            box-shadow: inset 0 0 60px rgba(90,60,10,.35),0 0 0 4px var(--steel)
+        }
+
+            .manual h2 {
+                color: #5a2d00;
+                border-color: #8c7a4a
+            }
+
+                .manual h2::before {
+                    color: #a03000
+                }
+
+            .manual h3 {
+                color: #7a2a00
+            }
+
+            .manual a {
+                color: #7a2a00
+            }
+
+        .toc {
+            columns: 2 240px;
+            padding-left: 1.2em;
+            margin: 0 0 24px
+        }
+
+        details {
+            border: 1px solid #8c7a4a;
+            margin: 10px 0;
+            background: rgba(255,255,255,.18)
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            background: rgba(90,60,10,.15)
+        }
+
+            summary:hover {
+                background: rgba(90,60,10,.3)
+            }
+
+        details > div {
+            padding: 4px 18px 16px
+        }
+
+        .manual table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+            font-size: .9rem
+        }
+
+        .manual th, .manual td {
+            border: 1px solid #8c7a4a;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        .manual th {
+            background: rgba(90,60,10,.25)
+        }
+
+        .tbl {
+            overflow-x: auto
+        }
+
+        .note {
+            border-left: 4px solid #a03000;
+            padding: 6px 12px;
+            background: rgba(160,48,0,.1);
+            margin: 12px 0
+        }
+        /* roadmap */
+        .road {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+            .road li {
+                border: 1px solid var(--steel2);
+                background: var(--bg2);
+                padding: 16px 18px;
+                margin-bottom: 14px;
+                position: relative;
+                padding-left: 64px
+            }
+
+                .road li::before {
+                    content: attr(data-n);
+                    position: absolute;
+                    left: 16px;
+                    top: 14px;
+                    color: var(--bg);
+                    background: var(--green);
+                    width: 32px;
+                    height: 32px;
+                    text-align: center;
+                    line-height: 32px;
+                    font-weight: bold
+                }
+
+            .road b {
+                color: var(--amber);
+                text-transform: uppercase
+            }
+
+        footer {
+            border-top: 3px double var(--steel2);
+            padding: 36px 0;
+            text-align: center;
+            color: var(--dim);
+            font-size: .85rem;
+            background: #090b0a
+        }
+
+            footer .soc a {
+                margin: 0 8px
+            }
+
+        .blink {
+            animation: b 1.1s steps(2) infinite
+        }
+
+        @keyframes b {
+            50% {
+                opacity: 0
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                font-size: 15px
+            }
+
+            section {
+                padding: 38px 0
+            }
+
+            .manual {
+                padding: 14px
+            }
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <div class="top-panel">
+            <img src="img/coverPhoto.png" alt="New Eden: Survival Wasteland">
+        </div>
+        <div class="wrap">
+            <div class="tag">// Retro symulator kolonii post-apo w stylu lat 90. //</div>
+            <h1>New Eden: Survival Wasteland</h1>
+            <p class="lead">Świat się skończył. Twoja osada nie. Poprowadź garstkę poranionych ocalałych, dbaj o ich zdrowie i uzbrojenie, a zapasy jedzenia miej zawsze na oku. Z rdzewiejącego pustkowia zrób nowy Eden<span class="blink">_</span></p>
+            <div class="cta">
+                <a class="btn" href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">&#9654; Pobierz z Google Play</a>
+                <a class="btn alt" href="https://discord.gg/hnnFD9DSYj" target="_blank" rel="noopener">Dołącz do nas na Discordzie</a>
+            </div>
+            <div class="video">
+                <iframe src="https://www.youtube.com/embed/lHU7vyvSC9k" title="New Eden: Survival Wasteland zwiastun" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </header>
 
-<header>
-<div class="top-panel">
-<img src="img/coverPhoto.png" alt="New Eden: Survival Wasteland">
-</div>
-<div class="wrap">
-<div class="tag">// Retro symulator kolonii post-apo w stylu lat 90. //</div>
-<h1>New Eden: Survival Wasteland</h1>
-<p class="lead">Świat się skończył. Twoja osada nie. Poprowadź garstkę poranionych ocalałych, dbaj o ich zdrowie i uzbrojenie, a zapasy jedzenia miej zawsze na oku. Z rdzewiejącego pustkowia zrób nowy Eden<span class="blink">_</span></p>
-<div class="cta">
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">&#9654; Pobierz z Google Play</a>
-<a class="btn alt" href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">&#9829; Wesprzyj na Patreonie</a>
-</div>
-<div class="video">
-<iframe src="https://www.youtube.com/embed/lHU7vyvSC9k" title="New Eden: Survival Wasteland zwiastun" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
-</div>
-</header>
+    <nav aria-label="Szybka nawigacja">
+        <div class="wrap">
+            <a href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">Google Play</a>
+            <a href="https://youtu.be/lHU7vyvSC9k" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://discord.gg/hnnFD9DSYj" target="_blank" rel="noopener">Discord</a>
+            <a href="#manifesto">Manifest</a>
+            <a href="#manual">Podręcznik</a>
+            <a href="#roadmap">Plan rozwoju</a>
+            <a href="index.html" hreflang="en">&#127468;&#127463; English</a>
+        </div>
+    </nav>
 
-<nav aria-label="Szybka nawigacja">
-<div class="wrap">
-<a href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">Google Play</a>
-<a href="https://youtu.be/lHU7vyvSC9k" target="_blank" rel="noopener">YouTube</a>
-<a href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">Patreon</a>
-<a href="https://discord.gg/KgprKDjhY" target="_blank" rel="noopener">Discord</a>
-<a href="#manifesto">Manifest</a>
-<a href="#manual">Podręcznik</a>
-<a href="#roadmap">Plan rozwoju</a>
-<a href="index.html" hreflang="en">&#127468;&#127463; English</a>
-</div>
-</nav>
+    <main>
+        <section id="manifesto">
+            <div class="wrap">
+                <h2>Manifest Pustkowi</h2>
+                <div class="grid">
+                    <div class="card"><h3>Psychika ocalałych</h3><p>Każdy osadnik ma cechy, potrzeby, nastroje i własny portfel. Bywa dobry albo zły, spokojny albo niespokojny, oszczędny albo rozrzutny. Jak go olejesz, zaczną się kłótnie, miganie od roboty albo wyjście za bramę.</p></div>
+                    <div class="card"><h3>Zarządzanie osadą</h3><p>Stawiasz budynki na siatce, przydzielasz ludzi, pilnujesz generatorów, wypłacasz pensje i karmisz załogę. Jedno ciągnie za sobą kolejne.</p></div>
+                    <div class="card"><h3>Ryzyko i nagroda</h3><p>Wyprawy znoszą łupy, doświadczenie i plotki, ale czasem wracają ranni albo nikt nie wraca. Bestie, bandyci i promieniowanie nic sobie nie robią z twoich planów.</p></div>
+                </div>
+                <div class="shots">
+                    <figure><img src="img/manage_eng.png" alt="Ekran zarządzania osadą" loading="lazy"><figcaption>Zarządzaj osadą</figcaption></figure>
+                    <figure><img src="img/wildness_eng.png" alt="Ekran eksploracji pustkowi" loading="lazy"><figcaption>Stań twarzą w twarz z pustkowiem</figcaption></figure>
+                    <figure><img src="img/story_eng.png" alt="Ekran historii i spotkań" loading="lazy"><figcaption>Historie z drogi</figcaption></figure>
+                </div>
+            </div>
+        </section>
 
-<main>
-<section id="manifesto">
-<div class="wrap">
-<h2>Manifest Pustkowi</h2>
-<div class="grid">
-<div class="card"><h3>Psychika ocalałych</h3><p>Każdy osadnik ma cechy, potrzeby, nastroje i własny portfel. Bywa dobry albo zły, spokojny albo niespokojny, oszczędny albo rozrzutny. Jak go olejesz, zaczną się kłótnie, miganie od roboty albo wyjście za bramę.</p></div>
-<div class="card"><h3>Zarządzanie osadą</h3><p>Stawiasz budynki na siatce, przydzielasz ludzi, pilnujesz generatorów, wypłacasz pensje i karmisz załogę. Jedno ciągnie za sobą kolejne.</p></div>
-<div class="card"><h3>Ryzyko i nagroda</h3><p>Wyprawy znoszą łupy, doświadczenie i plotki, ale czasem wracają ranni albo nikt nie wraca. Bestie, bandyci i promieniowanie nic sobie nie robią z twoich planów.</p></div>
-</div>
-<div class="shots">
-<figure><img src="img/manage_eng.png" alt="Ekran zarządzania osadą" loading="lazy"><figcaption>Zarządzaj osadą</figcaption></figure>
-<figure><img src="img/wildness_eng.png" alt="Ekran eksploracji pustkowi" loading="lazy"><figcaption>Stań twarzą w twarz z pustkowiem</figcaption></figure>
-<figure><img src="img/story_eng.png" alt="Ekran historii i spotkań" loading="lazy"><figcaption>Historie z drogi</figcaption></figure>
-</div>
-</div>
-</section>
+        <section id="manual">
+            <div class="wrap">
+                <div class="manual">
+                    <h2>Podręcznik polowy</h2>
+                    <p><strong>Poradnik ocalałego, wyd. 1990-któreś.</strong> Przeczytaj przed pierwszą zimą.</p>
+                    <ol class="toc">
+                        <li><a href="#c1">Czas i świat</a></li>
+                        <li><a href="#c2">Osada i budynki</a></li>
+                        <li><a href="#c3">Osadnicy, umiejętności i doświadczenie</a></li>
+                        <li><a href="#c4">Morale i psychika</a></li>
+                        <li><a href="#c5">Potrzeby i usługi</a></li>
+                        <li><a href="#c6">Ekonomia i produkcja</a></li>
+                        <li><a href="#c7">Elektryczność</a></li>
+                        <li><a href="#c8">Pensje</a></li>
+                        <li><a href="#c9">Zdrowie, choroby i rany</a></li>
+                        <li><a href="#c10">Wyprawy i zbieractwo</a></li>
+                        <li><a href="#c11">Spotkania</a></li>
+                        <li><a href="#c12">Handel i plotki</a></li>
+                        <li><a href="#c13">Walka</a></li>
+                        <li><a href="#c14">Fortyfikacje i obrona</a></li>
+                        <li><a href="#c15">Grabież i podbój</a></li>
+                        <li><a href="#c16">Bestie i gniazda</a></li>
+                        <li><a href="#c17">Porady przetrwania i koniec gry</a></li>
+                    </ol>
 
-<section id="manual">
-<div class="wrap">
-<div class="manual">
-<h2>Podręcznik polowy</h2>
-<p><strong>Poradnik ocalałego, wyd. 1990-któreś.</strong> Przeczytaj przed pierwszą zimą.</p>
-<ol class="toc">
-<li><a href="#c1">Czas i świat</a></li>
-<li><a href="#c2">Osada i budynki</a></li>
-<li><a href="#c3">Osadnicy, umiejętności i doświadczenie</a></li>
-<li><a href="#c4">Morale i psychika</a></li>
-<li><a href="#c5">Potrzeby i usługi</a></li>
-<li><a href="#c6">Ekonomia i produkcja</a></li>
-<li><a href="#c7">Elektryczność</a></li>
-<li><a href="#c8">Pensje</a></li>
-<li><a href="#c9">Zdrowie, choroby i rany</a></li>
-<li><a href="#c10">Wyprawy i zbieractwo</a></li>
-<li><a href="#c11">Spotkania</a></li>
-<li><a href="#c12">Handel i plotki</a></li>
-<li><a href="#c13">Walka</a></li>
-<li><a href="#c14">Fortyfikacje i obrona</a></li>
-<li><a href="#c15">Grabież i podbój</a></li>
-<li><a href="#c16">Bestie i gniazda</a></li>
-<li><a href="#c17">Porady przetrwania i koniec gry</a></li>
-</ol>
+                    <details id="c1" open>
+                        <summary>01 // Czas i świat</summary><div>
+                            <p>Jeden tick to minuta w świecie rzeczywistym, czyli około <b>3 minut czasu w grze</b>. Czas w grze leci trzy razy szybciej – godzina to trzy godziny na liczniku.</p>
+                            <ul>
+                                <li><b>Co godzinę:</b> sprawdzanie prądu, chorób i spotkań.</li>
+                                <li><b>Codziennie:</b> pensje, zwykle około 17:00.</li>
+                                <li>W nocy ludzie śpią, w trasie jest wtedy groźniej, a ranni w domu powoli dochodzą do siebie.</li>
+                                <li>Świat żyje dalej, gdy cię nie ma. Po powrocie zajrzyj w dziennik wiadomości.</li>
+                                <li>Niektóre tryby dają trochę spokoju na start bez ataków. Wersje próbne kończą się po określonej liczbie dni.</li>
+                            </ul>
+                            <p>Mapa dzieli się na <b>sektory</b> z <b>osadami</b>, ruinami, pustkowiami i innymi miejscami. Widać tylko to, co jest w zasięgu wzroku twoich osad i ekip. <b>Percepcja</b>, <b>Skradanie</b> i <b>Szpiegostwo</b> decydują, kto kogo zauważy.</p>
+                        </div>
+                    </details>
 
-<details id="c1" open><summary>01 // Czas i świat</summary><div>
-<p>Jeden tick to minuta w świecie rzeczywistym, czyli około <b>3 minut czasu w grze</b>. Czas w grze leci trzy razy szybciej – godzina to trzy godziny na liczniku.</p>
-<ul>
-<li><b>Co godzinę:</b> sprawdzanie prądu, chorób i spotkań.</li>
-<li><b>Codziennie:</b> pensje, zwykle około 17:00.</li>
-<li>W nocy ludzie śpią, w trasie jest wtedy groźniej, a ranni w domu powoli dochodzą do siebie.</li>
-<li>Świat żyje dalej, gdy cię nie ma. Po powrocie zajrzyj w dziennik wiadomości.</li>
-<li>Niektóre tryby dają trochę spokoju na start bez ataków. Wersje próbne kończą się po określonej liczbie dni.</li>
-</ul>
-<p>Mapa dzieli się na <b>sektory</b> z <b>osadami</b>, ruinami, pustkowiami i innymi miejscami. Widać tylko to, co jest w zasięgu wzroku twoich osad i ekip. <b>Percepcja</b>, <b>Skradanie</b> i <b>Szpiegostwo</b> decydują, kto kogo zauważy.</p>
-</div></details>
+                    <details id="c2">
+                        <summary>02 // Osada i budynki</summary><div>
+                            <p>Osada to siatka pól (część blokują ruiny, śmieci, skały albo drzewa), ludzie, magazyn towarów i gotówki, ustawienia gospodarcze, prąd i budynki. Każdy budynek ma określoną liczbę <b>miejsc</b> dla ludzi.</p>
+                            <div class="tbl">
+                                <table>
+                                    <tr><th>Rodzaj</th><th>Rola</th></tr>
+                                    <tr><td>Zarządzanie</td><td>Ratusz, Magazyn, Szeryf, Wyprawy</td></tr>
+                                    <tr><td>Technologia</td><td>Warsztat, Kowal, Rusznikarz, Elektronika, Laboratorium</td></tr>
+                                    <tr><td>Mieszkalne / Wynajem</td><td>Dom, Namiot, Dormitorium, Rezydencja / Motel, Hotel</td></tr>
+                                    <tr><td>Żywność</td><td>Farma, Hodowla, Wiatrak</td></tr>
+                                    <tr><td>Wspólne / Gastronomia / Rozrywka</td><td>Sklep, Targowisko, Szkoła, Kościół / Restauracja, Bar, Salon gier, Kasyno</td></tr>
+                                    <tr><td>Medyczne</td><td>Apteka, Przychodnia, Szpital</td></tr>
+                                    <tr><td>Energia</td><td>Generatory ręczne, diesla, słoneczne</td></tr>
+                                    <tr><td>Obrona</td><td>Płot, Mur, Posterunek, Bunkier, Wieża, Pułapki, Pole minowe, Alarm</td></tr>
+                                </table>
+                            </div>
+                            <ul>
+                                <li><b>Stanowiska pracy wymagają odpowiednich ludzi.</b> Bez nich budynek po prostu stoi.</li>
+                                <li>Część budynków potrzebuje <b>prądu</b>, a inne – <b>zaopatrzenia</b> (np. bar potrzebuje napojów, a restauracja jedzenia).</li>
+                                <li><b>Fundamenty</b> pochłaniają około 10 razy więcej pracy przy stawianiu albo rozbiórce.</li>
+                                <li>Uszkodzone budynki działają słabiej albo wcale, dopóki ich nie naprawisz. Niektórych już nie podniesiesz.</li>
+                            </ul>
+                            <h3>Budowa, remont, rozbiórka</h3>
+                            <p>Do budowy potrzebujesz <b>materiałów</b> z magazynu i <b>pracy</b> ludzi z właściwą umiejętnością (Budownictwo, Mechanika, Elektronika, Chemia, Rolnictwo; pomaga też Siła). Czas pracy zależy od złożoności, rozmiaru i ciężaru materiałów. Uszkodzone budynki można załatać albo ulepszyć. Rozbiórka idzie trochę szybciej i potrafi odzyskać część materiałów. Wstrzymanie prac nie kasuje postępu.</p>
+                        </div>
+                    </details>
 
-<details id="c2"><summary>02 // Osada i budynki</summary><div>
-<p>Osada to siatka pól (część blokują ruiny, śmieci, skały albo drzewa), ludzie, magazyn towarów i gotówki, ustawienia gospodarcze, prąd i budynki. Każdy budynek ma określoną liczbę <b>miejsc</b> dla ludzi.</p>
-<div class="tbl"><table>
-<tr><th>Rodzaj</th><th>Rola</th></tr>
-<tr><td>Zarządzanie</td><td>Ratusz, Magazyn, Szeryf, Wyprawy</td></tr>
-<tr><td>Technologia</td><td>Warsztat, Kowal, Rusznikarz, Elektronika, Laboratorium</td></tr>
-<tr><td>Mieszkalne / Wynajem</td><td>Dom, Namiot, Dormitorium, Rezydencja / Motel, Hotel</td></tr>
-<tr><td>Żywność</td><td>Farma, Hodowla, Wiatrak</td></tr>
-<tr><td>Wspólne / Gastronomia / Rozrywka</td><td>Sklep, Targowisko, Szkoła, Kościół / Restauracja, Bar, Salon gier, Kasyno</td></tr>
-<tr><td>Medyczne</td><td>Apteka, Przychodnia, Szpital</td></tr>
-<tr><td>Energia</td><td>Generatory ręczne, diesla, słoneczne</td></tr>
-<tr><td>Obrona</td><td>Płot, Mur, Posterunek, Bunkier, Wieża, Pułapki, Pole minowe, Alarm</td></tr>
-</table></div>
-<ul>
-<li><b>Stanowiska pracy wymagają odpowiednich ludzi.</b> Bez nich budynek po prostu stoi.</li>
-<li>Część budynków potrzebuje <b>prądu</b>, a inne – <b>zaopatrzenia</b> (np. bar potrzebuje napojów, a restauracja jedzenia).</li>
-<li><b>Fundamenty</b> pochłaniają około 10 razy więcej pracy przy stawianiu albo rozbiórce.</li>
-<li>Uszkodzone budynki działają słabiej albo wcale, dopóki ich nie naprawisz. Niektórych już nie podniesiesz.</li>
-</ul>
-<h3>Budowa, remont, rozbiórka</h3>
-<p>Do budowy potrzebujesz <b>materiałów</b> z magazynu i <b>pracy</b> ludzi z właściwą umiejętnością (Budownictwo, Mechanika, Elektronika, Chemia, Rolnictwo; pomaga też Siła). Czas pracy zależy od złożoności, rozmiaru i ciężaru materiałów. Uszkodzone budynki można załatać albo ulepszyć. Rozbiórka idzie trochę szybciej i potrafi odzyskać część materiałów. Wstrzymanie prac nie kasuje postępu.</p>
-</div></details>
+                    <details id="c3">
+                        <summary>03 // Osadnicy, umiejętności i doświadczenie</summary><div>
+                            <p>Każdy osadnik ma cechy fizyczne (Siła, Percepcja, Zwinność, Odwaga, Urok), cztery skale charakteru (Dobry↔Zły, Spokojny↔Niespokojny, Oszczędny↔Rozrzutny, Hojny↔Chciwy), umiejętności, zawód, poziom doświadczenia, zdrowie i własną kasę.</p>
+                            <ul>
+                                <li>Nowi potrafią przyjść i prosić o przyjęcie. Najpierw rzuć okiem na umiejętności, nastawienie i wolne miejsca do spania.</li>
+                                <li>Niezadowoleni mogą chcieć odejść. Wygnanie kogoś psuje humor reszcie.</li>
+                                <li>Gdy ktoś zginie, jego graty mogą trafić do osady, a bliscy go opłakują.</li>
+                            </ul>
+                            <h3>Umiejętności</h3>
+                            <p>Walka wręcz, Strzelectwo, Broń ciężka, Materiały wybuchowe, Broń miotana, Taktyka, Wspinaczka, Prowadzenie pojazdów, Tropiciel, Przetrwanie, Handel, Perswazja, Rolnictwo, Mechanika, Elektronika, Chemia, Hazard, Medycyna, Budownictwo, Złodziejstwo, Skradanie, Szpiegostwo, Wiedza. Umiejętności rosną w miarę używania przez dziesięć poziomów.</p>
+                            <h3>Zawody i doświadczenie</h3>
+                            <p>
+                                Zawody (Chemik, Handlarz, Medyk, Najemnik, Myśliwy, Złodziej, Żołnierz, Szpieg i inne) podpowiadają startowe umiejętności.<br>
+                                Poziomy: Żółtodziób → Uczeń → Pomocnik → Wykonawca → Biegły → Weteran → Ekspert → Mistrz → Przywódca → Pionier.
+                            </p>
+                        </div>
+                    </details>
 
-<details id="c3"><summary>03 // Osadnicy, umiejętności i doświadczenie</summary><div>
-<p>Każdy osadnik ma cechy fizyczne (Siła, Percepcja, Zwinność, Odwaga, Urok), cztery skale charakteru (Dobry↔Zły, Spokojny↔Niespokojny, Oszczędny↔Rozrzutny, Hojny↔Chciwy), umiejętności, zawód, poziom doświadczenia, zdrowie i własną kasę.</p>
-<ul>
-<li>Nowi potrafią przyjść i prosić o przyjęcie. Najpierw rzuć okiem na umiejętności, nastawienie i wolne miejsca do spania.</li>
-<li>Niezadowoleni mogą chcieć odejść. Wygnanie kogoś psuje humor reszcie.</li>
-<li>Gdy ktoś zginie, jego graty mogą trafić do osady, a bliscy go opłakują.</li>
-</ul>
-<h3>Umiejętności</h3>
-<p>Walka wręcz, Strzelectwo, Broń ciężka, Materiały wybuchowe, Broń miotana, Taktyka, Wspinaczka, Prowadzenie pojazdów, Tropiciel, Przetrwanie, Handel, Perswazja, Rolnictwo, Mechanika, Elektronika, Chemia, Hazard, Medycyna, Budownictwo, Złodziejstwo, Skradanie, Szpiegostwo, Wiedza. Umiejętności rosną w miarę używania przez dziesięć poziomów.</p>
-<h3>Zawody i doświadczenie</h3>
-<p>Zawody (Chemik, Handlarz, Medyk, Najemnik, Myśliwy, Złodziej, Żołnierz, Szpieg i inne) podpowiadają startowe umiejętności.<br>
-Poziomy: Żółtodziób → Uczeń → Pomocnik → Wykonawca → Biegły → Weteran → Ekspert → Mistrz → Przywódca → Pionier.</p>
-</div></details>
+                    <details id="c4">
+                        <summary>04 // Morale i psychika</summary><div>
+                            <p>Każdy ma swój wskaźnik szczęścia. Jak ludzie są <b>szczęśliwi</b>, to dobrze pracują i trzymają się osady. Jak <b>nieszczęśliwi</b> – robią na pół gwizdka, odchodzą albo robią zadymę.</p>
+                            <div class="tbl">
+                                <table>
+                                    <tr><th>Przyczyna</th><th>Skutek</th></tr>
+                                    <tr><td>Potrzeby</td><td>Zaspokojona potrzeba poprawia humor. Ignorowanie jej wywołuje gniew.</td></tr>
+                                    <tr><td>Mieszkanie</td><td>Brak własnego kąta psuje nastrój. Lepsze lokum to lepszy humor.</td></tr>
+                                    <tr><td>Praca</td><td>Lubiana robota pomaga. Zmiana zajęcia odbija się na nastroju.</td></tr>
+                                    <tr><td>Pensje</td><td>Spóźnione albo marne wypłaty budzą gniew.</td></tr>
+                                    <tr><td>Budynki publiczne</td><td>Kościół, szkoła i podobne potrafią podnieść na duchu.</td></tr>
+                                    <tr><td>Prezenty</td><td>Wrzucony komuś przedmiot poprawia humor.</td></tr>
+                                    <tr><td>Podbój / grabież</td><td>Wygrana podbija morale. Złupienie własnego domu je obniża.</td></tr>
+                                    <tr><td>Podział łupów</td><td>Niesprawiedliwy podział rodzi urazę.</td></tr>
+                                    <tr><td>Rany, wygnanie, nuda</td><td>Ranni, niespokojni albo poruszeni wygnaniem tracą humor.</td></tr>
+                                </table>
+                            </div>
+                            <div class="note">Charakter ma znaczenie: niespokojni szybko nudzą się w jednym miejscu, a rozrzutni chcą lepszych usług.</div>
+                        </div>
+                    </details>
 
-<details id="c4"><summary>04 // Morale i psychika</summary><div>
-<p>Każdy ma swój wskaźnik szczęścia. Jak ludzie są <b>szczęśliwi</b>, to dobrze pracują i trzymają się osady. Jak <b>nieszczęśliwi</b> – robią na pół gwizdka, odchodzą albo robią zadymę.</p>
-<div class="tbl"><table>
-<tr><th>Przyczyna</th><th>Skutek</th></tr>
-<tr><td>Potrzeby</td><td>Zaspokojona potrzeba poprawia humor. Ignorowanie jej wywołuje gniew.</td></tr>
-<tr><td>Mieszkanie</td><td>Brak własnego kąta psuje nastrój. Lepsze lokum to lepszy humor.</td></tr>
-<tr><td>Praca</td><td>Lubiana robota pomaga. Zmiana zajęcia odbija się na nastroju.</td></tr>
-<tr><td>Pensje</td><td>Spóźnione albo marne wypłaty budzą gniew.</td></tr>
-<tr><td>Budynki publiczne</td><td>Kościół, szkoła i podobne potrafią podnieść na duchu.</td></tr>
-<tr><td>Prezenty</td><td>Wrzucony komuś przedmiot poprawia humor.</td></tr>
-<tr><td>Podbój / grabież</td><td>Wygrana podbija morale. Złupienie własnego domu je obniża.</td></tr>
-<tr><td>Podział łupów</td><td>Niesprawiedliwy podział rodzi urazę.</td></tr>
-<tr><td>Rany, wygnanie, nuda</td><td>Ranni, niespokojni albo poruszeni wygnaniem tracą humor.</td></tr>
-</table></div>
-<div class="note">Charakter ma znaczenie: niespokojni szybko nudzą się w jednym miejscu, a rozrzutni chcą lepszych usług.</div>
-</div></details>
+                    <details id="c5">
+                        <summary>05 // Potrzeby i usługi</summary><div>
+                            <p>Osadnicy wydają własne pieniądze na swoje potrzeby. Czynny budynek, który je ogarnia, daje ci zarobek. Jak czegoś brakuje albo jest zamknięte, ludzie robią się nieszczęśliwi.</p>
+                            <div class="tbl">
+                                <table>
+                                    <tr><th>Potrzeba</th><th>Budynek</th></tr>
+                                    <tr><td>Przedmioty, broń, pancerze</td><td>Sklep, Targowisko, Rusznikarz, Kowal</td></tr>
+                                    <tr><td>Naprawy</td><td>Warsztat, Kowal</td></tr>
+                                    <tr><td>Napoje / posiłki</td><td>Bar / Restauracja</td></tr>
+                                    <tr><td>Rozrywka</td><td>Salon gier, Kasyno, Dom publiczny</td></tr>
+                                    <tr><td>Wiara / nauka</td><td>Kościół / Szkoła</td></tr>
+                                    <tr><td>Opieka medyczna</td><td>Apteka, Przychodnia, Szpital</td></tr>
+                                    <tr><td>Odpoczynek</td><td>Koszary, Dormitorium, Motel, Hotel</td></tr>
+                                </table>
+                            </div>
+                            <p>Usługi potrzebują ludzi, czasem prądu i zaopatrzenia. Raz dziennie każdy sprawdza, czego mu brakuje, szuka miejsca i płaci.</p>
+                        </div>
+                    </details>
 
-<details id="c5"><summary>05 // Potrzeby i usługi</summary><div>
-<p>Osadnicy wydają własne pieniądze na swoje potrzeby. Czynny budynek, który je ogarnia, daje ci zarobek. Jak czegoś brakuje albo jest zamknięte, ludzie robią się nieszczęśliwi.</p>
-<div class="tbl"><table>
-<tr><th>Potrzeba</th><th>Budynek</th></tr>
-<tr><td>Przedmioty, broń, pancerze</td><td>Sklep, Targowisko, Rusznikarz, Kowal</td></tr>
-<tr><td>Naprawy</td><td>Warsztat, Kowal</td></tr>
-<tr><td>Napoje / posiłki</td><td>Bar / Restauracja</td></tr>
-<tr><td>Rozrywka</td><td>Salon gier, Kasyno, Dom publiczny</td></tr>
-<tr><td>Wiara / nauka</td><td>Kościół / Szkoła</td></tr>
-<tr><td>Opieka medyczna</td><td>Apteka, Przychodnia, Szpital</td></tr>
-<tr><td>Odpoczynek</td><td>Koszary, Dormitorium, Motel, Hotel</td></tr>
-</table></div>
-<p>Usługi potrzebują ludzi, czasem prądu i zaopatrzenia. Raz dziennie każdy sprawdza, czego mu brakuje, szuka miejsca i płaci.</p>
-</div></details>
+                    <details id="c6">
+                        <summary>06 // Ekonomia i produkcja</summary><div>
+                            <p>Typy przedmiotów: Żywność, Mechaniczne, Elektroniczne, Chemiczne, Pancerze, Amunicja, Broń, Paliwo, Transport. Od części mechanicznych i narzędzi po Uzi, AK-47, granatniki, kamizelki kuloodporne, muły i konie.</p>
+                            <ul>
+                                <li><b>Produkcja:</b> potrzebujesz odpowiedniego budynku, surowców w magazynie i kogoś z właściwą umiejętnością. W każdej chwili możesz to zatrzymać.</li>
+                                <li><b>Magazyn:</b> wszystko ląduje w jednym magazynie. Walutą są racje żywnościowe, które idą na pensje oraz handel.</li>
+                                <li><b>Żywność</b> schodzi regularnie. Jak jej brakuje, lecą nastroje i zdrowie.</li>
+                                <li><b>Stan:</b> broń i narzędzia się zużywają. Warto korzystać z napraw.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c6"><summary>06 // Ekonomia i produkcja</summary><div>
-<p>Typy przedmiotów: Żywność, Mechaniczne, Elektroniczne, Chemiczne, Pancerze, Amunicja, Broń, Paliwo, Transport. Od części mechanicznych i narzędzi po Uzi, AK-47, granatniki, kamizelki kuloodporne, muły i konie.</p>
-<ul>
-<li><b>Produkcja:</b> potrzebujesz odpowiedniego budynku, surowców w magazynie i kogoś z właściwą umiejętnością. W każdej chwili możesz to zatrzymać.</li>
-<li><b>Magazyn:</b> wszystko ląduje w jednym magazynie. Walutą są racje żywnościowe, które idą na pensje oraz handel.</li>
-<li><b>Żywność</b> schodzi regularnie. Jak jej brakuje, lecą nastroje i zdrowie.</li>
-<li><b>Stan:</b> broń i narzędzia się zużywają. Warto korzystać z napraw.</li>
-</ul>
-</div></details>
+                    <details id="c7">
+                        <summary>07 // Elektryczność</summary><div>
+                            <ul>
+                                <li><b>Generator ręczny:</b> jeden człowiek daje 1 jednostkę, dwóch albo więcej – 2.</li>
+                                <li><b>Generator diesla:</b> co godzinę pali paliwo z magazynu. Nie ma paliwa, nie ma prądu.</li>
+                                <li><b>Generatory słoneczne, wiatrowe i elektrownie:</b> nie potrzebują paliwa.</li>
+                                <li>Prąd jest sprawdzany <b>co godzinę</b>. Jak brakuje mocy, część budynków po prostu gaśnie.</li>
+                            </ul>
+                            <div class="note">Policz zapotrzebowanie, zanim uruchomisz kolejne budynki potrzebujące zasilania, i trzymaj zapas paliwa.</div>
+                        </div>
+                    </details>
 
-<details id="c7"><summary>07 // Elektryczność</summary><div>
-<ul>
-<li><b>Generator ręczny:</b> jeden człowiek daje 1 jednostkę, dwóch albo więcej – 2.</li>
-<li><b>Generator diesla:</b> co godzinę pali paliwo z magazynu. Nie ma paliwa, nie ma prądu.</li>
-<li><b>Generatory słoneczne, wiatrowe i elektrownie:</b> nie potrzebują paliwa.</li>
-<li>Prąd jest sprawdzany <b>co godzinę</b>. Jak brakuje mocy, część budynków po prostu gaśnie.</li>
-</ul>
-<div class="note">Policz zapotrzebowanie, zanim uruchomisz kolejne budynki potrzebujące zasilania, i trzymaj zapas paliwa.</div>
-</div></details>
+                    <details id="c8">
+                        <summary>08 // Pensje</summary><div>
+                            <ul>
+                                <li>Wypłacane raz dziennie wieczorem (około 17:00) z kasy osady.</li>
+                                <li>Trzy stawki: <b>budowniczowie i robotnicy</b>, <b>strażnicy</b>, <b>naukowcy</b>.</li>
+                                <li>Zaległości w wypłatach szybko budzą gniew. Wyższe stawki cieszą ludzi, ale drenują kasę.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c8"><summary>08 // Pensje</summary><div>
-<ul>
-<li>Wypłacane raz dziennie wieczorem (około 17:00) z kasy osady.</li>
-<li>Trzy stawki: <b>budowniczowie i robotnicy</b>, <b>strażnicy</b>, <b>naukowcy</b>.</li>
-<li>Zaległości w wypłatach szybko budzą gniew. Wyższe stawki cieszą ludzi, ale drenują kasę.</li>
-</ul>
-</div></details>
+                    <details id="c9">
+                        <summary>09 // Zdrowie, choroby i rany</summary><div>
+                            <ul>
+                                <li>Rany obniżają skuteczność. Odpoczynek, leki i budynki medyczne pomagają dojść do siebie.</li>
+                                <li>Stany: Napromieniowanie, Zatrucie, Choroba, Zaraza. Choroba potrafi uderzyć średnio co około sześć godzin i się roznosić.</li>
+                                <li>Pomaga medyk (umiejętność Medycyna) z narzędziami oraz apteka, przychodnia albo szpital.</li>
+                                <li>Ranni wojownicy powinni najpierw wyzdrowieć, zanim znowu ruszą w teren.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c9"><summary>09 // Zdrowie, choroby i rany</summary><div>
-<ul>
-<li>Rany obniżają skuteczność. Odpoczynek, leki i budynki medyczne pomagają dojść do siebie.</li>
-<li>Stany: Napromieniowanie, Zatrucie, Choroba, Zaraza. Choroba potrafi uderzyć średnio co około sześć godzin i się roznosić.</li>
-<li>Pomaga medyk (umiejętność Medycyna) z narzędziami oraz apteka, przychodnia albo szpital.</li>
-<li>Ranni wojownicy powinni najpierw wyzdrowieć, zanim znowu ruszą w teren.</li>
-</ul>
-</div></details>
+                    <details id="c10">
+                        <summary>10 // Wyprawy i zbieractwo</summary><div>
+                            <p><b>Grupa</b> to ekipa osadników ruszająca razem, z własnymi rzeczami i gotówką. Wysyłasz ją przez budynek <b>Wyprawy</b>.</p>
+                            <ul>
+                                <li>Ustaw cel albo ruszaj od razu.</li>
+                                <li><b>Tempo marszu:</b> Postój, Wolne, Normalne, Szybkie. Im szybciej, tym szybciej na miejscu, ale rośnie ryzyko.</li>
+                                <li>Tropiciel, Prowadzenie pojazdów, same pojazdy i zwierzęta ułatwiają drogę.</li>
+                                <li>Po powrocie rozliczasz łupy, rany, doświadczenie i nastroje.</li>
+                            </ul>
+                            <div class="tbl">
+                                <table>
+                                    <tr><th>Postawa</th><th>Zachowanie</th></tr>
+                                    <tr><td>Kupiec</td><td>Nigdy nie atakuje</td></tr>
+                                    <tr><td>Zwiadowca</td><td>Unika kontaktu, próbuje uciec</td></tr>
+                                    <tr><td>Szpieg</td><td>Nie atakuje</td></tr>
+                                    <tr><td>Łowca nagród</td><td>Atakuje tylko przestępców</td></tr>
+                                    <tr><td>Obrońca</td><td>Atakuje tylko wrogów</td></tr>
+                                    <tr><td>Najeźdźca</td><td>Atakuje każdego, kto nie jest sojusznikiem</td></tr>
+                                    <tr><td>Bandyta</td><td>Atakuje wszystkich</td></tr>
+                                    <tr><td>Negocjator</td><td>Najpierw próbuje rozmawiać</td></tr>
+                                </table>
+                            </div>
+                            <img src="img/explore_eng.png" alt="Ekran eksploracji" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
+                        </div>
+                    </details>
 
-<details id="c10"><summary>10 // Wyprawy i zbieractwo</summary><div>
-<p><b>Grupa</b> to ekipa osadników ruszająca razem, z własnymi rzeczami i gotówką. Wysyłasz ją przez budynek <b>Wyprawy</b>.</p>
-<ul>
-<li>Ustaw cel albo ruszaj od razu.</li>
-<li><b>Tempo marszu:</b> Postój, Wolne, Normalne, Szybkie. Im szybciej, tym szybciej na miejscu, ale rośnie ryzyko.</li>
-<li>Tropiciel, Prowadzenie pojazdów, same pojazdy i zwierzęta ułatwiają drogę.</li>
-<li>Po powrocie rozliczasz łupy, rany, doświadczenie i nastroje.</li>
-</ul>
-<div class="tbl"><table>
-<tr><th>Postawa</th><th>Zachowanie</th></tr>
-<tr><td>Kupiec</td><td>Nigdy nie atakuje</td></tr>
-<tr><td>Zwiadowca</td><td>Unika kontaktu, próbuje uciec</td></tr>
-<tr><td>Szpieg</td><td>Nie atakuje</td></tr>
-<tr><td>Łowca nagród</td><td>Atakuje tylko przestępców</td></tr>
-<tr><td>Obrońca</td><td>Atakuje tylko wrogów</td></tr>
-<tr><td>Najeźdźca</td><td>Atakuje każdego, kto nie jest sojusznikiem</td></tr>
-<tr><td>Bandyta</td><td>Atakuje wszystkich</td></tr>
-<tr><td>Negocjator</td><td>Najpierw próbuje rozmawiać</td></tr>
-</table></div>
-<img src="img/explore_eng.png" alt="Ekran eksploracji" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
-</div></details>
+                    <details id="c11">
+                        <summary>11 // Spotkania</summary><div>
+                            <p>W drodze albo blisko domu można trafić na przyjaznych lub wrogich wędrowców, dzikie bestie, skażenie, przydatne znaleziska albo chorobę. Sporo zależy od <b>testów umiejętności</b> (Przetrwanie, Percepcja, Zwinność, Wiedza). Gdy dwie grupy wpadną na siebie na mapie, wchodzi spotkanie, handel, walka albo próba prześlizgnięcia się.</p>
+                        </div>
+                    </details>
 
-<details id="c11"><summary>11 // Spotkania</summary><div>
-<p>W drodze albo blisko domu można trafić na przyjaznych lub wrogich wędrowców, dzikie bestie, skażenie, przydatne znaleziska albo chorobę. Sporo zależy od <b>testów umiejętności</b> (Przetrwanie, Percepcja, Zwinność, Wiedza). Gdy dwie grupy wpadną na siebie na mapie, wchodzi spotkanie, handel, walka albo próba prześlizgnięcia się.</p>
-</div></details>
+                    <details id="c12">
+                        <summary>12 // Handel i plotki</summary><div>
+                            <ul>
+                                <li><b>Własny sklep:</b> sprzedajesz swoim osadnikom.</li>
+                                <li><b>Wymiana grupowa:</b> przerzucasz fanty między ekipą a osadą.</li>
+                                <li><b>Obce sklepy:</b> handlujesz z innymi osadami.</li>
+                                <li><b>Handel</b> i <b>Perswazja</b> poprawiają ceny. Liczy się też waga, rzadkość i stan rzeczy.</li>
+                                <li><b>Plotki:</b> postaw w barze, żeby dowiedzieć się o okolicznych miejscach, grupach i ludziach. Lepszy bar to lepsze wieści.</li>
+                            </ul>
+                            <img src="img/inventory_eng.png" alt="Ekran ekwipunku" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
+                        </div>
+                    </details>
 
-<details id="c12"><summary>12 // Handel i plotki</summary><div>
-<ul>
-<li><b>Własny sklep:</b> sprzedajesz swoim osadnikom.</li>
-<li><b>Wymiana grupowa:</b> przerzucasz fanty między ekipą a osadą.</li>
-<li><b>Obce sklepy:</b> handlujesz z innymi osadami.</li>
-<li><b>Handel</b> i <b>Perswazja</b> poprawiają ceny. Liczy się też waga, rzadkość i stan rzeczy.</li>
-<li><b>Plotki:</b> postaw w barze, żeby dowiedzieć się o okolicznych miejscach, grupach i ludziach. Lepszy bar to lepsze wieści.</li>
-</ul>
-<img src="img/inventory_eng.png" alt="Ekran ekwipunku" loading="lazy" style="margin-top:12px;border:2px solid #8c7a4a">
-</div></details>
+                    <details id="c13">
+                        <summary>13 // Walka</summary><div>
+                            <p>Walka może być <b>sterowana przez gracza</b> (widzisz pole bitwy i wydajesz rozkazy) albo <b>automatyczna</b> (gra rozstrzyga to sama). Ludzie łączą się w <b>oddziały</b> – atakujące albo broniące. Możesz przejąć dowodzenie, dołączyć do oddziału, wskazywać cele albo się wycofać.</p>
+                            <ul>
+                                <li><b>Akcje:</b> Ruch, Wejście do walki, Strzał (pojedynczy, krótka seria, seria, ciągły – więcej strzałów to gorsza celność i szybsze zużycie amunicji), Przeładowanie, Zmiana broni, Ukrycie.</li>
+                                <li><b>Broń:</b> biała, dystansowa, ciężka. Liczy się zasięg i amunicja.</li>
+                                <li><b>Pancerz</b> zbija obrażenia. <b>Ściany i przeszkody</b> blokują ruch i widoczność.</li>
+                                <li><b>Umiejętności:</b> Walka wręcz, Strzelectwo, Broń ciężka, Broń miotana, Taktyka, Materiały wybuchowe. <b>Cechy:</b> Zwinność, Percepcja, Odwaga, Siła.</li>
+                                <li>Ciężko ranni mogą zostać obezwładnieni albo zginąć. Słabe morale i mała odwaga potrafią skończyć się ucieczką.</li>
+                                <li><b>Po bitwie:</b> zwycięzca zgarnia łupy, ocaleni zbierają doświadczenie, straty w ludziach psują humor, a raport podsumowuje starcie.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c13"><summary>13 // Walka</summary><div>
-<p>Walka może być <b>sterowana przez gracza</b> (widzisz pole bitwy i wydajesz rozkazy) albo <b>automatyczna</b> (gra rozstrzyga to sama). Ludzie łączą się w <b>oddziały</b> – atakujące albo broniące. Możesz przejąć dowodzenie, dołączyć do oddziału, wskazywać cele albo się wycofać.</p>
-<ul>
-<li><b>Akcje:</b> Ruch, Wejście do walki, Strzał (pojedynczy, krótka seria, seria, ciągły – więcej strzałów to gorsza celność i szybsze zużycie amunicji), Przeładowanie, Zmiana broni, Ukrycie.</li>
-<li><b>Broń:</b> biała, dystansowa, ciężka. Liczy się zasięg i amunicja.</li>
-<li><b>Pancerz</b> zbija obrażenia. <b>Ściany i przeszkody</b> blokują ruch i widoczność.</li>
-<li><b>Umiejętności:</b> Walka wręcz, Strzelectwo, Broń ciężka, Broń miotana, Taktyka, Materiały wybuchowe. <b>Cechy:</b> Zwinność, Percepcja, Odwaga, Siła.</li>
-<li>Ciężko ranni mogą zostać obezwładnieni albo zginąć. Słabe morale i mała odwaga potrafią skończyć się ucieczką.</li>
-<li><b>Po bitwie:</b> zwycięzca zgarnia łupy, ocaleni zbierają doświadczenie, straty w ludziach psują humor, a raport podsumowuje starcie.</li>
-</ul>
-</div></details>
+                    <details id="c14">
+                        <summary>14 // Fortyfikacje i obrona</summary><div>
+                            <p>Podczas walki w twojej osadzie bieżące sprawy, takie jak pensje, prąd czy choroby, są <b>wstrzymane</b>.</p>
+                            <ul>
+                                <li>Przeszkody (płot, mur, posterunek) blokują przejście, a część także zasłania widok. Warto to rozplanować z głową.</li>
+                                <li>Stawiaj posterunki, wieże strażnicze, pułapki i pola minowe.</li>
+                                <li>Trzymaj w osadzie uzbrojonych, ogarniętych ludzi i płać strażnikom na czas.</li>
+                                <li>Bestie też potrafią zaatakować osadę, więc przy groźnej okolicy przydaje się stała straż.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c14"><summary>14 // Fortyfikacje i obrona</summary><div>
-<p>Podczas walki w twojej osadzie bieżące sprawy, takie jak pensje, prąd czy choroby, są <b>wstrzymane</b>.</p>
-<ul>
-<li>Przeszkody (płot, mur, posterunek) blokują przejście, a część także zasłania widok. Warto to rozplanować z głową.</li>
-<li>Stawiaj posterunki, wieże strażnicze, pułapki i pola minowe.</li>
-<li>Trzymaj w osadzie uzbrojonych, ogarniętych ludzi i płać strażnikom na czas.</li>
-<li>Bestie też potrafią zaatakować osadę, więc przy groźnej okolicy przydaje się stała straż.</li>
-</ul>
-</div></details>
+                    <details id="c15">
+                        <summary>15 // Grabież i podbój</summary><div>
+                            <ul>
+                                <li><b>Grabież:</b> wysyłasz ekipę, żeby obrobiła budynki. Pomaga Złodziejstwo, Skradanie i Percepcja.</li>
+                                <li><b>Podbój:</b> rozbijasz obrońców, miejsce przechodzi na twoje konto i osadnicy się cieszą.</li>
+                                <li>Jak ktoś obrobi twój dom, w osadzie robi się gorąco z wściekłości.</li>
+                                <li>Miejsca mogą dostać po łbie, zostać zniszczone albo zamienić się w ruiny.</li>
+                            </ul>
+                        </div>
+                    </details>
 
-<details id="c15"><summary>15 // Grabież i podbój</summary><div>
-<ul>
-<li><b>Grabież:</b> wysyłasz ekipę, żeby obrobiła budynki. Pomaga Złodziejstwo, Skradanie i Percepcja.</li>
-<li><b>Podbój:</b> rozbijasz obrońców, miejsce przechodzi na twoje konto i osadnicy się cieszą.</li>
-<li>Jak ktoś obrobi twój dom, w osadzie robi się gorąco z wściekłości.</li>
-<li>Miejsca mogą dostać po łbie, zostać zniszczone albo zamienić się w ruiny.</li>
-</ul>
-</div></details>
+                    <details id="c16">
+                        <summary>16 // Bestie i gniazda</summary><div>
+                            <p>Szczury, krokodyle, mutanty, dzikie psy, gigantyczne mrówki, kanibale, wielkie koty, ptaki, potwory i roboty bojowe. Siedzą w <b>gniazdach</b>, wypuszczają grupy, a same gniazda z czasem rosną i się rozlewają. <b>Rozwalenie gniazda</b> czyści okolicę z zagrożenia i może dać niezłą nagrodę.</p>
+                        </div>
+                    </details>
 
-<details id="c16"><summary>16 // Bestie i gniazda</summary><div>
-<p>Szczury, krokodyle, mutanty, dzikie psy, gigantyczne mrówki, kanibale, wielkie koty, ptaki, potwory i roboty bojowe. Siedzą w <b>gniazdach</b>, wypuszczają grupy, a same gniazda z czasem rosną i się rozlewają. <b>Rozwalenie gniazda</b> czyści okolicę z zagrożenia i może dać niezłą nagrodę.</p>
-</div></details>
+                    <details id="c17">
+                        <summary>17 // Porady przetrwania i koniec gry</summary><div>
+                            <p><b>Koniec gry</b> następuje, gdy tracisz osady i ludzi zdolnych dalej ciągnąć wózek albo gdy kończy się czas w wersji próbnej.</p>
+                            <ol>
+                                <li>Najpierw jedzenie, dachy nad głową i prąd.</li>
+                                <li>Patrz na nastroje i reaguj, zanim zrobi się problem.</li>
+                                <li>Mieszaj umiejętności: przyda się budowniczy, medyk, handlarz i paru ludzi do walki.</li>
+                                <li>Broń się z głową: zapory, wieże i uzbrojeni ludzie na miejscu.</li>
+                                <li>Płać pensje na czas i trzymaj trochę gotówki w zapasie.</li>
+                                <li>Nie pompuj osady na siłę. Każdy budynek to ludzie, prąd i utrzymanie.</li>
+                                <li>Uważaj w nocy.</li>
+                                <li>Wyślij zwiadowcę przed grabieżą.</li>
+                                <li>Naprawiaj sprzęt na bieżąco.</li>
+                            </ol>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
 
-<details id="c17"><summary>17 // Porady przetrwania i koniec gry</summary><div>
-<p><b>Koniec gry</b> następuje, gdy tracisz osady i ludzi zdolnych dalej ciągnąć wózek albo gdy kończy się czas w wersji próbnej.</p>
-<ol>
-<li>Najpierw jedzenie, dachy nad głową i prąd.</li>
-<li>Patrz na nastroje i reaguj, zanim zrobi się problem.</li>
-<li>Mieszaj umiejętności: przyda się budowniczy, medyk, handlarz i paru ludzi do walki.</li>
-<li>Broń się z głową: zapory, wieże i uzbrojeni ludzie na miejscu.</li>
-<li>Płać pensje na czas i trzymaj trochę gotówki w zapasie.</li>
-<li>Nie pompuj osady na siłę. Każdy budynek to ludzie, prąd i utrzymanie.</li>
-<li>Uważaj w nocy.</li>
-<li>Wyślij zwiadowcę przed grabieżą.</li>
-<li>Naprawiaj sprzęt na bieżąco.</li>
-</ol>
-</div></details>
-</div>
-</div>
-</section>
+        <section id="roadmap">
+            <div class="wrap">
+                <h2>Plan rozwoju // Co budujemy?</h2>
+                <p>Dołącz do naszego Discorda, aby śledzić rozwój gry, dzielić się opiniami i poznać innych graczy.</p>
+                <ul class="road">
+                    <li data-n="1"><b>Podziemne lochy, jaskinie i kopalnie</b><br>Nowe miejsca pod ziemią do zwiedzania, rzadsze surowce i podziemne zagrożenia.</li>
+                    <li data-n="2"><b>Rozbudowany system misji</b><br>Więcej zadań fabularnych i dynamicznych zdarzeń po drodze.</li>
+                    <li data-n="3"><b>Podbój osad</b><br>Najazdy, poszerzanie granic i układy na pustkowiu.</li>
+                    <li data-n="4"><b>Nowy warunek zwycięstwa: Władza nad światem</b><br>Zamiast tylko przetrwać, możesz podporządkować sobie całe pustkowie.</li>
+                    <li data-n="5"><b>System frakcji</b><br>Wchodzisz w większe konflikty, walczysz o wpływy i budujesz swoją pozycję we frakcji.</li>
+                    <li data-n="6"><b>Multiplayer w czasie rzeczywistym</b><br>Starcia albo wspólna gra z innymi dowódcami na żywo.</li>
+                </ul>
+                <h3>Cele dodatkowe</h3>
+                <ul>
+                    <li>Eskorty zaopatrzenia i karawany handlowe</li>
+                    <li>Uzbrojone pojazdy bojowe</li>
+                    <li>Kolejne wersje językowe</li>
+                </ul>
+                <div class="cta"><a class="btn alt" href="https://discord.gg/hnnFD9DSYj" target="_blank" rel="noopener">Dołącz do nas na Discordzie</a></div>
+            </div>
+        </section>
+    </main>
 
-<section id="roadmap">
-<div class="wrap">
-<h2>Plan rozwoju // Co finansujemy?</h2>
-<p>Każda wpłata na Patreonie po prostu daje więcej czasu na dłubanie przy grze oraz lepsze grafiki i dźwięki, żeby z bazy wyrosło naprawdę duże pustkowie.</p>
-<ul class="road">
-<li data-n="1"><b>Podziemne lochy, jaskinie i kopalnie</b><br>Nowe miejsca pod ziemią do zwiedzania, rzadsze surowce i podziemne zagrożenia.</li>
-<li data-n="2"><b>Rozbudowany system misji</b><br>Więcej zadań fabularnych i dynamicznych zdarzeń po drodze.</li>
-<li data-n="3"><b>Podbój osad</b><br>Najazdy, poszerzanie granic i układy na pustkowiu.</li>
-<li data-n="4"><b>Nowy warunek zwycięstwa: Władza nad światem</b><br>Zamiast tylko przetrwać, możesz podporządkować sobie całe pustkowie.</li>
-<li data-n="5"><b>System frakcji</b><br>Wchodzisz w większe konflikty, walczysz o wpływy i budujesz swoją pozycję we frakcji.</li>
-<li data-n="6"><b>Multiplayer w czasie rzeczywistym</b><br>Starcia albo wspólna gra z innymi dowódcami na żywo.</li>
-</ul>
-<h3>Cele dodatkowe</h3>
-<ul>
-<li>Eskorty zaopatrzenia i karawany handlowe</li>
-<li>Uzbrojone pojazdy bojowe</li>
-<li>Kolejne wersje językowe</li>
-</ul>
-<div class="cta"><a class="btn alt" href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">&#9829; Dołącz do Patreona</a></div>
-</div>
-</section>
-</main>
-
-<footer>
-<div class="wrap">
-<img src="img/icon.png" alt="" width="64" height="64" style="margin:0 auto 12px;border-radius:50%">
-<p class="soc">
-<a href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">Google Play</a>
-<a href="https://youtu.be/lHU7vyvSC9k" target="_blank" rel="noopener">YouTube</a>
-<a href="https://www.patreon.com/cw/NewEdenSurvivalWasteland" target="_blank" rel="noopener">Patreon</a>
-<a href="https://discord.gg/KgprKDjhY" target="_blank" rel="noopener">Discord</a>
-</p>
-<p>Zrobione w pojedynkę – projekt, kod i rysunki. Na kawie i promieniowaniu.</p>
-<p>&copy; <span id="y">2025</span> New Eden: Survival Wasteland. Wszelkie prawa zastrzeżone. Google Play jest znakiem towarowym Google LLC.</p>
-</div>
-</footer>
-<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+    <footer>
+        <div class="wrap">
+            <img src="img/icon.png" alt="" width="64" height="64" style="margin:0 auto 12px;border-radius:50%">
+            <p class="soc">
+                <a href="https://play.google.com/store/apps/details?id=com.Frostworks_PL.NewEden&pcampaignid=web_share" target="_blank" rel="noopener">Google Play</a>
+                <a href="https://youtu.be/lHU7vyvSC9k" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://discord.gg/hnnFD9DSYj" target="_blank" rel="noopener">Discord</a>
+            </p>
+            <p>Zrobione w pojedynkę – projekt, kod i rysunki. Na kawie i promieniowaniu.</p>
+            <p>&copy; <span id="y">2025</span> New Eden: Survival Wasteland. Wszelkie prawa zastrzeżone. Google Play jest znakiem towarowym Google LLC.</p>
+        </div>
+    </footer>
+    <script>document.getElementById("y").textContent=new Date().getFullYear();</script>
 </body>
 </html>
